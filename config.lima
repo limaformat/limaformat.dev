@@ -42,7 +42,7 @@ navigations:
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: '2867773'
+    ref: '84810c2'
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
