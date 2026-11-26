@@ -187,6 +187,5 @@ metadata:
 dev:
   port: 8040
 
-# galley refuses a malformed { … } and stops at an undefined value in a template (hadley docs/config.md)
-strictBraces: true
+# galley stops at an undefined value in a template (hadley docs/config.md)
 strictUndefined: true
