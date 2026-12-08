@@ -14,14 +14,14 @@
       <div class="shell hero-inner">
         <div>
           <h1>Frontmatter,<br><em>specified.</em></h1>
-          <p class="lede">Lima is a small data format for frontmatter in which every line has one meaning &mdash; written down in a complete specification, the same in TypeScript, Rust, and Go, and with none of YAML&rsquo;s unused machinery.</p>
+          <p class="lede">Lima reads your YAML front matter the way YAML does &mdash; or tells you why not. References (<code>$&#123;…&#125;</code>, with <code>$$</code> for a literal <code>$</code>), partials (<code>$(…)</code>) and line joins (<code>^^</code>) are Lima&rsquo;s own additions on top.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="/docs/guide/">Get started</a>
             <a class="btn-link" href="/packages/">Installation</a>
           </div>
         </div>
         <figure class="sample">
-          <figcaption class="sample-head"><span class="sample-file"><img class="sample-ico" src="/favicon.svg" alt="" width="14" height="14" /> ARTICLE.LIMA</span><span>CORE 1.0</span></figcaption>
+          <figcaption class="sample-head"><span class="sample-file"><img class="sample-ico" src="/favicon.svg" alt="" width="14" height="14" /> ARTICLE.LIMA</span><span>LIMA { site.data.lima.language.version }</span></figcaption>
           <pre><code><span class="line"><span class="key">title</span><span class="punct">:</span> <span class="str">A smaller format</span></span><span class="line"><span class="key">published</span><span class="punct">:</span> 2026-09-08</span><span class="line"><span class="key">authors</span><span class="punct">:</span></span><span class="line">  <span class="punct">-</span> <span class="key">name</span><span class="punct">:</span> <span class="str">Michael</span></span><span class="line">    <span class="key">role</span><span class="punct">:</span> <span class="str">author</span></span><span class="line"><span class="key">tags</span><span class="punct">:</span> <span class="sample-tags"><span class="punct">[</span>frontmatter<span class="punct">,</span> specification<span class="punct">]</span></span></span></code></pre>
           <div class="sample-result">PARSED &nbsp;&rarr;&nbsp; <b>4 keys &middot; 0 diagnostics</b></div>
         </figure>
@@ -31,9 +31,9 @@
     <!-- Status strip -->
     <aside class="status">
       <div class="shell status-inner">
-        <div class="stat"><span class="stat-label">Conformance status</span><span class="stat-value">ALL IMPLEMENTATIONS PASS</span></div>
-        <div class="stat"><span class="stat-label">Core { site.data.lima.language.core_version }</span><span class="stat-value">{ site.data.lima.corpus.default.core_cases | number('en-US') } cases</span></div>
-        <div class="stat"><span class="stat-label">Differential test</span><span class="stat-value">{ site.data.lima.differential_test.parses_per_implementation | number('en-US') } parses / run</span></div>
+        <div class="stat"><span class="stat-label">Language</span><span class="stat-value">LIMA { site.data.lima.language.version } &middot; ONE SPECIFICATION</span></div>
+        <div class="stat"><span class="stat-label">Conformance corpus</span><span class="stat-value">{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases</span></div>
+        <div class="stat"><span class="stat-label">Specification</span><span class="stat-value">{ site.data.lima.word_counts.specifications.lima_2 | number('en-US') } words</span></div>
         <div class="stat"><span class="stat-label">Supply chain</span><span class="stat-value">{ site.data.lima.packages.runtime_dependencies } dependencies</span></div>
       </div>
     </aside>
@@ -44,7 +44,7 @@
         <p class="kicker">01 / Guarantees</p>
         <div>
           <h2 id="why-h">Every line.<br>One meaning.</h2>
-          <p class="intro">Fifteen lines of frontmatter deserve the same answer everywhere. Lima writes that answer down &mdash; grammar, types, limits, and errors &mdash; and three independent implementations show that they give it.</p>
+          <p class="intro">Fifteen lines of frontmatter deserve the same answer everywhere. Lima writes that answer down &mdash; grammar, types, limits, and errors &mdash; in one specification, and one conformance corpus checks it, case by case.</p>
           <div class="reasons">
             <article class="reason">
               <span class="reason-no">01</span>
@@ -54,7 +54,7 @@
             <article class="reason">
               <span class="reason-no">02</span>
               <h3>One answer in every language</h3>
-              <p>TypeScript, Rust, and Go pass the same { site.data.lima.corpus.default.core_cases | number('en-US') } Core and { site.data.lima.corpus.default.references_cases | number('en-US') } References cases, error codes and lines included, and agree on { site.data.lima.differential_test.documents | number('en-US') } random documents in every CI run.</p>
+              <p>The specification decides every value, warning and error &mdash; even which error wins when a document has several. One conformance corpus checks them in { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases, error codes and lines included. TypeScript passes it; the Rust and Go ports follow.</p>
             </article>
             <article class="reason">
               <span class="reason-no">03</span>
@@ -110,7 +110,7 @@
             <article>
               <code>Alias expansion</code>
               <h3>No anchors or aliases</h3>
-              <p>Repeated alias expansion let a few kilobytes of YAML allocate gigabytes (CVE-2019-11253, the Kubernetes API server&rsquo;s &ldquo;Billion Laughs&rdquo;). Lima has no alias expansion; References 2.0 resolves by bounded structural copy, capped at 65,536 result nodes &mdash; a few kilobytes cannot balloon without limit.</p>
+              <p>Repeated alias expansion let a few kilobytes of YAML allocate gigabytes (CVE-2019-11253, the Kubernetes API server&rsquo;s &ldquo;Billion Laughs&rdquo;). Lima has no alias expansion; references resolve by bounded structural copy, capped at a fixed number of result nodes &mdash; a few kilobytes cannot balloon without limit.</p>
             </article>
           </div>
         </div>
@@ -123,13 +123,13 @@
         <p class="kicker">04 / Measurements</p>
         <div>
           <h2 id="measure-h">Small as<br>a consequence.</h2>
-          <p class="intro">Lima is smaller because it does less &mdash; the evidence, not the goal. The comparison that does the frontmatter job on both sides, Lima Core { site.data.lima.language.core_version } against js-yaml&rsquo;s <code>load()</code> path: less code, and js-yaml&rsquo;s download is { site.data.lima.package_sizes.js_yaml_ratio_to_lima | number('en-US') } times Lima&rsquo;s.</p>
+          <p class="intro">Lima is smaller because it does less &mdash; the evidence, not the goal. The comparison that does the frontmatter job on both sides, Lima&rsquo;s <code>parseCore()</code> against js-yaml&rsquo;s <code>load()</code> path: less code, and js-yaml&rsquo;s download is { site.data.lima.typescript_2.package_sizes.js_yaml_ratio_to_lima | number('en-US') } times Lima&rsquo;s.</p>
           <div class="ledger">
             <div class="ledger-head"><span>&nbsp;</span><span>Code</span><span>Package</span></div>
-            <div class="ledger-row"><strong>Lima Core { site.data.lima.language.core_version }</strong><span class="measure">{ site.data.lima.word_counts.implementations.lima_core_code | number('en-US') }<small>words</small></span><span class="measure">{ site.data.lima.package_sizes.lima_npm_tarball_kilobytes_decimal | number('en-US') }<small>KB&nbsp;&dagger;</small></span></div>
-            <div class="ledger-row"><strong>js-yaml { site.data.lima.word_counts.implementations.js_yaml_version } <code>load()</code></strong><span class="measure">{ site.data.lima.word_counts.implementations.js_yaml_code | number('en-US') }<small>words</small></span><span class="measure">{ site.data.lima.package_sizes.js_yaml_npm_tarball_kilobytes_decimal | number('en-US') }<small>KB</small></span></div>
+            <div class="ledger-row"><strong>Lima { site.data.lima.language.version } <code>parseCore()</code></strong><span class="measure">{ site.data.lima.typescript_2.reader_words.lima_core.code | number('en-US') }<small>words</small></span><span class="measure">{ site.data.lima.typescript_2.package_sizes.lima_npm_tarball_kilobytes_decimal | number('en-US') }<small>KB&nbsp;&dagger;</small></span></div>
+            <div class="ledger-row"><strong>js-yaml { site.data.lima.word_counts.implementations.js_yaml_version } <code>load()</code></strong><span class="measure">{ site.data.lima.typescript_2.reader_words.js_yaml_load.code | number('en-US') }<small>words</small></span><span class="measure">{ site.data.lima.typescript_2.package_sizes.js_yaml_npm_tarball_kilobytes_decimal | number('en-US') }<small>KB</small></span></div>
           </div>
-          <p class="ledger-note">&dagger; The <code>@limaformat/lima</code> { site.data.lima.packages.version } package also bundles References { site.data.lima.language.references_version } &mdash; an optional layer ({ site.data.lima.word_counts.implementations.lima_references_code | number('en-US') } more words) with no YAML counterpart &mdash; so the download comparison is conservative. js-yaml&rsquo;s path additionally carries anchors and aliases, merge keys, multi-document streams, directives, and { site.data.lima.word_counts.implementations.js_yaml_tag_implementations | number('en-US') } tag implementations that ordinary frontmatter never needs &mdash; the same constructs behind the two CVEs below. Lima Core&rsquo;s { site.data.lima.word_counts.implementations.lima_core_code | number('en-US') } words also carry { site.data.lima.word_counts.implementations.lima_core_comments | number('en-US') } words of comments, many tying an implementation line to a spec section. The full accounting &mdash; including the Lima Core { site.data.lima.language.core_version } spec at { site.data.lima.word_counts.specifications.lima_core | number('en-US') } words against YAML 1.2.2&rsquo;s { site.data.lima.word_counts.specifications.yaml_1_2_2 | number('en-US') } &mdash; is in the <a href="https://github.com/limaformat/lima#how-much-smaller-actually">README</a>.</p>
+          <p class="ledger-note">&dagger; The <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript } package also carries the references of <code>parse()</code>, which have no YAML counterpart, and the editor outline &mdash; { site.data.lima.typescript_2.implementation_words.code | number('en-US') } words of code in all &mdash; so the download comparison is conservative. js-yaml&rsquo;s path additionally carries anchors and aliases, merge keys, multi-document streams, directives, and { site.data.lima.word_counts.implementations.js_yaml_tag_implementations | number('en-US') } tag implementations that ordinary frontmatter never needs &mdash; the same constructs behind the two CVEs above. Both word counts are of code; comments come on top: { site.data.lima.typescript_2.reader_words.lima_core.comments | number('en-US') } words in Lima&rsquo;s Core reader, { site.data.lima.typescript_2.reader_words.js_yaml_load.comments | number('en-US') } in js-yaml&rsquo;s path. The full accounting &mdash; including the Lima { site.data.lima.language.version } specification at { site.data.lima.word_counts.specifications.lima_2 | number('en-US') } words against YAML 1.2.2&rsquo;s { site.data.lima.word_counts.specifications.yaml_1_2_2 | number('en-US') } &mdash; is in the <a href="https://github.com/limaformat/lima#how-large-is-the-reader">README</a>.</p>
         </div>
       </div>
     </section>
@@ -139,18 +139,18 @@
       <div class="shell layout">
         <p class="kicker">05 / Packages</p>
         <div>
-          <h2 id="pkg-h">Three implementations.<br>One contract.</h2>
-          <p class="intro">Choose the package native to your stack. The supported syntax and conformance fixtures remain the same.</p>
+          <h2 id="pkg-h">TypeScript first.<br>Rust and Go follow.</h2>
+          <p class="intro">Choose the package native to your stack. <code>@limaformat/lima</code> implements Lima { site.data.lima.language.version }; the Rust and Go packages read the earlier Lima Core and References until their ports follow.</p>
           <div class="impl-grid">
             {#each site.packages as pkg}
             <a class="impl" href="{ pkg.url }">
               <span class="impl-name">{ pkg.lang }</span>
               <code class="impl-cmd">{ pkg.install }</code>
-              <span class="impl-reg">{ pkg.badge } &middot; v{ site.data.lima.packages.version } &rarr;</span>
+              <span class="impl-reg">{ pkg.badge } &middot; v{ site.data.lima.packages.versions[pkg.factsKey] } &rarr;</span>
             </a>
             {/each}
           </div>
-          <p class="ledger-note">Editor support: a <a href="https://marketplace.visualstudio.com/items?itemName=limaformat.vscode-lima" target="_blank" rel="noopener noreferrer">VS Code extension</a> ships today; <a href="/editors/">more editors</a> run on a language server.</p>
+          <p class="ledger-note">Editor support: a <a href="https://marketplace.visualstudio.com/items?itemName=limaformat.vscode-lima" target="_blank" rel="noopener noreferrer">VS Code extension</a>, and a <a href="/editors/">language server</a> for any editor that speaks LSP.</p>
         </div>
       </div>
     </section>
