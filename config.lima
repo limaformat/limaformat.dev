@@ -7,7 +7,7 @@ site:
     locale: en_US
     title: Lima
     claim: A small, specified frontmatter format.
-    tagline: A small data format for frontmatter — one complete specification, and none of YAML's unused machinery.
+    tagline: A small data format for frontmatter — one complete specification and none of YAML's unused machinery.
     description: "Lima is a small, fully specified frontmatter format: familiar YAML-style syntax, one specification, none of YAML's unused machinery."
 
 typography:
