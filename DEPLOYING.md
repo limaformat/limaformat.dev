@@ -24,7 +24,7 @@ it runs `theme/assets/images/logo-{light,dark}.svg` through svgo and derives
 
 Run from `site/`:
 
-- [ ] **Docs at their commit.** The three spec pages, the guide, the
+- [ ] **Docs at their commit.** The spec page, the three archived spec pages, the guide, the
       front-matter page and the YAML migration are `docs/` of the Lima repository at the commit `sources` in
       `config.lima` names, read from `~/dev/lima/monorepo`; a change is a commit
       there and a new `ref` here, never an edit here.

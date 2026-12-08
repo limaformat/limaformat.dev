@@ -7,7 +7,11 @@
   <a href="/docs/migrating-from-yaml/"{#if urlPath === '/docs/migrating-from-yaml/'} aria-current="page"{/if}>Migrating from YAML</a>
 
   <p class="doc-nav-group">Specification</p>
-  <a href="/docs/core-spec/"{#if urlPath === '/docs/core-spec/'} aria-current="page"{/if}>Core { site.data.lima.language.core_version }</a>
-  <a href="/docs/references-spec/"{#if urlPath === '/docs/references-spec/'} aria-current="page"{/if}>References { site.data.lima.language.references_version }</a>
+  <a href="/docs/spec/"{#if urlPath === '/docs/spec/'} aria-current="page"{/if}>Spec</a>
   <a href="/conformance/"{#if urlPath === '/conformance/'} aria-current="page"{/if}>Conformance</a>
+
+  <p class="doc-nav-group">Archived</p>
+  <a href="/docs/core-spec/"{#if urlPath === '/docs/core-spec/'} aria-current="page"{/if}>Core 1.3</a>
+  <a href="/docs/references-spec/"{#if urlPath === '/docs/references-spec/'} aria-current="page"{/if}>References 2.1</a>
+  <a href="/docs/references-1-spec/"{#if urlPath === '/docs/references-1-spec/'} aria-current="page"{/if}>References 1.0</a>
 </nav>

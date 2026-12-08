@@ -7,8 +7,8 @@ site:
     locale: en_US
     title: Lima
     claim: A small, specified frontmatter format.
-    tagline: A small data format for frontmatter — one complete specification, matching TypeScript, Rust, and Go parsers, and none of YAML's unused machinery.
-    description: "Lima is a small, fully specified frontmatter format: familiar YAML-style syntax, matching TypeScript, Rust and Go parsers, none of YAML's unused machinery."
+    tagline: A small data format for frontmatter — one complete specification, and none of YAML's unused machinery.
+    description: "Lima is a small, fully specified frontmatter format: familiar YAML-style syntax, one specification, none of YAML's unused machinery."
 
 typography:
   enabled: true
@@ -33,30 +33,36 @@ highlighting:
 # theme/templates. hadley uses this only to order the "More pages" list in
 # llms.txt (falls back to alphabetical URL order without it).
 navigations:
-  main: [home, docs-guide, docs-front-matter, docs-lima-core-1.0-spec, docs-lima-references-2.0-spec, conformance, packages, editors, docs-migrating-from-yaml]
+  main: [home, docs-guide, docs-front-matter, docs-lima-spec, conformance, packages, editors, docs-migrating-from-yaml]
 
-# The specifications and guides, from docs/ of the Lima repository at a
+# The specification and guides, from docs/ of the Lima repository at a
 # commit (docs: sources.md of hadley); their text is edited there, not here.
 # Its measured numbers come from the same commit, docs/facts.lima, and the
-# templates read them as site.data.lima.
+# templates read them as site.data.lima. The three specifications before
+# Lima 2.0 stay at their URLs as archived pages, out of the main navigation.
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: '84810c2'
+    ref: v2.0.0
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
     urlPath: /docs/
     pages:
+      "lima-spec":
+        urlPath: /docs/spec/
+        linktext: Spec
+        description: The one specification of Lima, Core and References together — values, limits, diagnostics, and the YAML boundary.
+        template: doc
+        type: page
       "lima-core-1.0-spec":
         urlPath: /docs/core-spec/
-        linktext: Spec
-        description: Syntax, types, and error behaviour. The single source of truth for what a conforming Core implementation must do.
+        description: Archived. The Lima Core specification before Lima 2.0, superseded by the one specification.
         template: doc
         type: page
       "lima-references-2.0-spec":
         urlPath: /docs/references-spec/
-        description: Versioned syntax, partial mapping paths, and bounded transitive references — the optional extension layer on top of Core.
+        description: Archived. The Lima References specification before Lima 2.0, superseded by the one specification.
         template: doc
         type: page
       "lima-references-1.0-spec":
@@ -67,7 +73,7 @@ sources:
         type: page
       guide:
         linktext: Guide
-        description: A practical walkthrough of Lima syntax, the References Extension, resource limits, and the JavaScript/TypeScript API.
+        description: A practical walkthrough of Lima syntax, scalar types, references and partials, limits, and diagnostics.
         template: doc
         type: page
       front-matter:
@@ -83,9 +89,11 @@ sources:
     data:
       lima: facts.lima
 
-# Rendered on the homepage (section 06) and on /packages/.
+# Rendered on the homepage (section 05) and on /packages/. factsKey names the
+# package's version in site.data.lima.packages.versions.
 packages:
   - lang: TypeScript
+    factsKey: typescript
     name: '@limaformat/lima'
     badge: npm
     install: npm i @limaformat/lima
@@ -93,6 +101,7 @@ packages:
     linkText: npmjs.com/package/@limaformat/lima
     desc: The reference implementation. Zero runtime dependencies.
   - lang: Rust
+    factsKey: rust
     name: lima
     badge: crates.io
     install: cargo add lima
@@ -100,6 +109,7 @@ packages:
     linkText: crates.io/crates/lima
     desc: Independently implemented. Zero runtime dependencies.
   - lang: Go
+    factsKey: go
     name: lima
     badge: pkg.go.dev
     install: go get github.com/limaformat/lima/go
@@ -107,16 +117,7 @@ packages:
     linkText: pkg.go.dev/github.com/limaformat/lima/go
     desc: Independently implemented. Zero runtime dependencies.
 
-# Rendered on the homepage (section 06) and on /editors/. Support tiers are
-# reported honestly, not aspirationally: VS Code, Sublime Text, Emacs,
-# Neovim (main-branch nvim-treesitter), Helix, and Zed ship syntax
-# highlighting; only JetBrains is diagnostics-only via the LSP server, no
-# Lima-specific highlighting yet.
-# @limaformat/lima-language-server 0.2.0 published 2026-09-15 (hover,
-# go-to-definition, Sublime/Emacs syntax, Zed and JetBrains support).
-# The tree-sitter-lima grammar (Neovim/Helix/Zed highlighting) was added
-# afterward in the monorepo but is not yet pushed; do not deploy this page
-# update before that happens (site/DEPLOYING.md's B1 gate).
+# Rendered on /editors/; the page's text describes the language server.
 editors:
   - name: VS Code
     logo: editors/vscode.svg
@@ -124,53 +125,7 @@ editors:
     install: ext install limaformat.vscode-lima
     url: https://marketplace.visualstudio.com/items?itemName=limaformat.vscode-lima
     linkText: marketplace.visualstudio.com
-    altUrl: https://open-vsx.org/extension/limaformat/vscode-lima
-    altLinkText: open-vsx.org
-    desc: Published extension — grammar for Lima Core and References, plus live diagnostics through the bundled parser.
-  - name: Neovim
-    logo: editors/neovim.svg
-    support: Syntax highlighting + diagnostics via LSP
-    install: vim.lsp.enable("lima_ls")
-    url: "https://github.com/limaformat/lima/tree/main/editors/lsp#neovim-011"
-    linkText: setup guide
-    desc: Built-in LSP client (0.11+), plus a tree-sitter-lima grammar for Lima Core and active References highlighting on nvim-treesitter's main branch.
-  - name: Helix
-    logo: editors/helix.svg
-    invertDark: true
-    support: Syntax highlighting + diagnostics via LSP
-    install: languages.toml
-    url: "https://github.com/limaformat/lima/tree/main/editors/lsp#helix"
-    linkText: setup guide
-    desc: Native LSP support via a languages.toml entry, plus the same tree-sitter-lima grammar registered as a grammar source.
-  - name: Sublime Text
-    logo: editors/sublimetext.svg
-    support: Syntax highlighting + diagnostics via LSP
-    install: LSP.sublime-settings
-    url: "https://github.com/limaformat/lima/tree/main/editors/lsp#sublime-text"
-    linkText: setup guide
-    desc: Included .sublime-syntax highlights Lima Core and active References tokens for standalone .lima files. Markdown/MDX frontmatter injection isn't included yet.
-  - name: JetBrains
-    logo: editors/jetbrains.svg
-    invertDark: true
-    support: Diagnostics via LSP
-    install: LSP4IJ companion plugin
-    url: "https://github.com/limaformat/lima/tree/main/editors/jetbrains"
-    linkText: setup guide
-    desc: A companion plugin registers the server through LSP4IJ automatically — no manual Generic LSP Server setup. Not yet on JetBrains Marketplace; install the built ZIP from a checkout. No syntax highlighting shipped yet.
-  - name: Emacs
-    logo: editors/emacs.svg
-    support: Syntax highlighting + diagnostics via LSP
-    install: eglot
-    url: "https://github.com/limaformat/lima/tree/main/editors/lsp#emacs-29"
-    linkText: setup guide
-    desc: Included lima-mode highlights Lima Core and active References tokens, plus diagnostics and document-reference navigation via eglot (built into Emacs 29+).
-  - name: Zed
-    logo: editors/zed.svg
-    support: Syntax highlighting + diagnostics via LSP (dev extension)
-    install: Install Dev Extension
-    url: "https://github.com/limaformat/lima/tree/main/editors/zed"
-    linkText: setup guide
-    desc: Not yet in Zed's extension registry — install from a checkout with "Extensions: Install Dev Extension". Pins the tree-sitter-lima grammar for Lima Core and active References highlighting.
+    desc: Published extension — highlighting for .lima files and Markdown/MDX front matter, live diagnostics from the bundled Lima parser, and navigation from a reference to its key.
 
 metadata:
 
