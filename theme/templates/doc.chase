@@ -65,7 +65,7 @@
         <div class="editors editors--list">
           {#each site.editors as ed}
           <div class="editor">
-            <img class="editor-logo{#if ed.invertDark} editor-logo--invert-dark{/if}" src="/assets/images/{ ed.logo }" alt="" width="28" height="28" loading="lazy" />
+            <img class="editor-logo" src="/assets/images/{ ed.logo }" alt="" width="28" height="28" loading="lazy" />
             <span class="editor-name">{ ed.name }</span>
             <span class="editor-support">{ ed.support }</span>
             <p class="editor-desc">{ ed.desc }</p>

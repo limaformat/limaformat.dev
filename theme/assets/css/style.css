@@ -672,13 +672,6 @@
     margin-top: 6px;
     font: .85rem var(--font-sans);
   }
-  /* JetBrains/Helix ship near-black marks meant for a light ground — recolor
-     to a muted grey in dark mode only (not stark white, to match --ink-muted's
-     restraint); their light-mode rendering is unaltered. */
-  :root[data-theme="dark"] .editor-logo--invert-dark,
-  :root:not([data-theme="light"]) .editor-logo--invert-dark {
-    filter: brightness(0) saturate(0) invert(1) brightness(.7);
-  }
 
   /* Implementation cards (homepage §06) ------------------ */
   .impl-grid {
