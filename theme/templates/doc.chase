@@ -38,17 +38,16 @@
           <a class="package" href="{ pkg.url }">
             <span class="package-lang">{ pkg.lang }</span>
             <span class="package-name">{ pkg.name }</span>
-            <span class="package-registry">{ pkg.badge } &middot; v{ site.data.lima.packages.version } &rarr;</span>
-            <span class="package-desc">Lima Core { site.data.lima.language.core_version } and References { site.data.lima.language.references_version }. { pkg.desc }</span>
+            <span class="package-registry">{ pkg.badge } &middot; v{ site.data.lima.packages.versions[pkg.factsKey] } &rarr;</span>
+            <span class="package-desc">{ pkg.desc }</span>
           </a>
           {/each}
         </div>
         <table class="facts">
           <tbody>
-            <tr><th scope="row">Specifications</th><td>Lima Core { site.data.lima.language.core_version }, Lima References { site.data.lima.language.references_version }; keys by the letters, marks and numbers of Unicode { site.data.lima.language.unicode_version }</td></tr>
-            <tr><th scope="row">Conformance</th><td>{ site.data.lima.corpus.default.core_cases | number('en-US') } Core and { site.data.lima.corpus.default.references_cases | number('en-US') } References cases, passed by all three implementations; see <a href="/conformance/">Conformance</a></td></tr>
-            <tr><th scope="row">Differential test</th><td>{ site.data.lima.differential_test.parses_per_implementation | number('en-US') } parses per implementation in every CI run, which must agree on every value, warning and error</td></tr>
-            <tr><th scope="row">Published</th><td><code>@limaformat/lima</code> { site.data.lima.packages.version } &middot; <code>lima</code> { site.data.lima.packages.version } &middot; <code>github.com/limaformat/lima/go</code> v{ site.data.lima.packages.version }</td></tr>
+            <tr><th scope="row">Specification</th><td>Lima { site.data.lima.language.version }: Core and References in one specification; keys by the letters, marks and numbers of Unicode { site.data.lima.language.unicode_version }</td></tr>
+            <tr><th scope="row">Conformance</th><td>{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases in one corpus, passed by <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }; see <a href="/conformance/">Conformance</a></td></tr>
+            <tr><th scope="row">Rust and Go</th><td><code>lima</code> { site.data.lima.packages.versions.rust } and <code>github.com/limaformat/lima/go</code> v{ site.data.lima.packages.versions.go } read Lima Core { site.data.lima.language.core_version } and References { site.data.lima.language.references_version } until their ports to Lima { site.data.lima.language.version } follow</td></tr>
           </tbody>
         </table>
         {/if}
