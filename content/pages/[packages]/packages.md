@@ -13,7 +13,7 @@ The table above gives the current versions and figures, measured from the Lima r
 
 Lima 2.0 (2026-12-08) makes Core and References one language, with one version, one [specification](/docs/spec/) and one conformance corpus: `parseCore` reads the YAML part, and `parse` adds the references. Section 12 of the specification shows every reading that changed from Core 1.3 and References 2.1, side by side.
 
-Lima 2.1 (2026-12-09) brings the Python, Rust and Go packages to the same version as the TypeScript one, all four checked by one corpus; Python is published for the first time. Strict mode accepts the same documents with the same values as 2.0. Non-strict mode warns about every recovery, reads whitespace other than space and tab as text, as YAML does, and reads three YAML forms that strict mode refuses: a folded block scalar under a key (`>` or `>-`), a date-time such as Jekyll's `2024-01-01 10:00:00 +0100`, and a `key: value` pair in a flow sequence. [Section 12.2](/docs/spec/#12-2-changes-in-2-1) of the specification gives the boundaries.
+Lima 2.1 (2026-12-09) brings the Python, Rust and Go packages to the same version as the TypeScript one, all four checked by one corpus; Python is published for the first time. Strict mode accepts the same documents with the same values as 2.0. Non-strict mode warns about every recovery, reads wide whitespace, such as a no-break space, as text, as YAML does, and reads three YAML forms that strict mode refuses: a folded block scalar under a key (`>` or `>-`), a date-time such as Jekyll's `2024-01-01 10:00:00 +0100`, and a `key: value` pair in a flow sequence. [Section 12.2](/docs/spec/#12-2-changes-in-2-1) of the specification gives the boundaries.
 
 Lima Core 1.0 was frozen; corrections shipped only as additive errata revisions (through 1.0.10), driven by the conformance corpus rather than a single implementation's convenience, and never altering the byte-frozen 1.0.0 baseline. Core 1.1 (2026-10-28) was the first change an erratum could not carry: strict mode rejects a content line that belongs to no structure, and Core 1.1 settles cases Core 1.0 left open, such as a sequence at its key's own column. Core 1.2 lets an unquoted key be written in any script, and gendered (`größe`, `題名`, `autor*in`), and states what each kind of line does where it stands in one table. Core 1.3 reads five forms as YAML front matter writes them — among them, a `#` begins a comment only after whitespace, so `C#` and URL anchors keep it, `key: # note` is a bare key, and a tab separates key and value — and strict mode names what to write for the YAML forms it does not read. Lima References 2.0 was final as of 2026-08-12; References 2.1 reaches the keys Core 1.2 admits.
 
@@ -27,7 +27,7 @@ Lima's own tooling — the site generator this documentation is built with, and 
 
 ## Installing
 
-The minimum runtime of each package is in the table above. Pass a package the text **between** the front matter's `---` lines; your Markdown reader handles the fences and the body. The examples read this text:
+The supported runtimes and toolchains are in the table above. Pass a package the text **between** the front matter's `---` lines; your Markdown reader handles the fences and the body. The examples read this text:
 
 ```
 title: Field notes

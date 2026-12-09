@@ -48,7 +48,7 @@ Host-language values that JSON can't natively express — a UTC instant, `NaN`, 
 
 ## One corpus, four packages
 
-The TypeScript package runs every call of the corpus. The Python, Rust and Go packages run it through a small probe program each, and each probe first declares which kinds of call its API cannot express, with the reason: a Go or Rust options struct has no getter and no unknown member, and an invalid date cannot be a Go `time.Time`. The runner sends every other call and lists the declined ones. They are calls the package's API rules out, not documents it reads differently: a Rust string cannot hold a lone surrogate, and the Python package never had the deprecated `parseReferences` alias.
+A case is run as several calls: strict, non-strict and as written, with the document as text and as bytes. Each package runs them through a small probe program, and each probe first declares which kinds of call its API cannot express, with the reason: the TypeScript API takes a document as a string, not as bytes; a Go or Rust options struct has no getter and no unknown member; an invalid date cannot be a Go `time.Time`. The runner sends every other call and lists the declined ones. They are calls the package's API rules out, not documents it reads differently: a Rust string cannot hold a lone surrogate, and the Python package never had the deprecated `parseReferences` alias. The TypeScript package passes every case.
 
 ## Boundary values are generated, not hand-typed
 
@@ -56,7 +56,7 @@ Cases near a resource limit (§7 of the specification) are produced by small, de
 
 ## Beyond the cases: a differential test
 
-A corpus pins what someone thought of. The gate of the Lima repository also runs differential tests. One compares strict Core with a reference YAML reader on generated and hand-authored documents, and [Migrating from YAML](/docs/migrating-from-yaml/) records a survey of real front matter read by both. Another feeds the Python, Rust and Go packages the same generated documents as the TypeScript reference, through `parse` and `parseCore` in both modes, and compares values, selected errors and ordered warnings.
+A corpus pins what someone thought of. The gate of the Lima repository also runs differential tests. One compares strict Core with a reference YAML reader on generated and hand-authored documents, and [Migrating from YAML](/docs/migrating-from-yaml/) records a survey of real front matter read by both. Another reads generated documents of the grammar Lima and YAML share in non-strict mode and checks that both give the same value, with exactly the warnings the document's YAML forms owe. A third feeds the Python, Rust and Go packages the same generated documents as the TypeScript reference, through `parse` and `parseCore` in both modes, and compares values, selected errors and ordered warnings.
 
 ## Core and References
 
