@@ -46,8 +46,8 @@
         <table class="facts">
           <tbody>
             <tr><th scope="row">Specification</th><td>Lima { site.data.lima.language.version }: Core and References in one specification; keys by the letters, marks and numbers of Unicode { site.data.lima.language.unicode_version }</td></tr>
-            <tr><th scope="row">Conformance</th><td>{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases in one corpus, passed by <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }; see <a href="/conformance/">Conformance</a></td></tr>
-            <tr><th scope="row">Rust and Go</th><td><code>lima</code> { site.data.lima.packages.versions.rust } and <code>github.com/limaformat/lima/go</code> v{ site.data.lima.packages.versions.go } read Lima Core { site.data.lima.language.core_version } and References { site.data.lima.language.references_version } until their ports to Lima { site.data.lima.language.version } follow</td></tr>
+            <tr><th scope="row">Conformance</th><td>{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases in one corpus: the TypeScript package passes all of them, its ports every case their language can express; see <a href="/conformance/">Conformance</a></td></tr>
+            <tr><th scope="row">Ports</th><td><code>limaformat</code> { site.data.lima.packages.versions.python } for Python { site.data.lima.packages.python_minimum_version } and later, <code>lima</code> { site.data.lima.packages.versions.rust } for Rust and <code>{ site.data.lima.packages.go_module_path }</code> v{ site.data.lima.packages.versions.go } are ported from <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, the reference</td></tr>
           </tbody>
         </table>
         {/if}
@@ -56,7 +56,7 @@
         <table class="facts">
           <tbody>
             <tr><th scope="row">Corpus</th><td>Lima { site.data.lima.language.version }: { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases for Core and References, in one corpus</td></tr>
-            <tr><th scope="row">Passed by</th><td><code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }; the Rust and Go ports follow</td></tr>
+            <tr><th scope="row">Passed by</th><td><code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, every case; its ports for Python, Rust and Go, every case their language can express</td></tr>
           </tbody>
         </table>
         {/if}

@@ -54,7 +54,7 @@
             <article class="reason">
               <span class="reason-no">02</span>
               <h3>One answer in every language</h3>
-              <p>The specification decides every value, warning and error &mdash; even which error wins when a document has several. One conformance corpus checks them in { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases, error codes and lines included. TypeScript passes it; the Rust and Go ports follow.</p>
+              <p>The specification decides every value, warning and error &mdash; even which error wins when a document has several. One conformance corpus checks them in { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases, error codes and lines included. TypeScript passes every case, and Python, Rust and Go every case their language can express.</p>
             </article>
             <article class="reason">
               <span class="reason-no">03</span>
@@ -139,8 +139,8 @@
       <div class="shell layout">
         <p class="kicker">05 / Packages</p>
         <div>
-          <h2 id="pkg-h">TypeScript first.<br>Rust and Go follow.</h2>
-          <p class="intro">Choose the package native to your stack. <code>@limaformat/lima</code> implements Lima { site.data.lima.language.version }; the Rust and Go packages read the earlier Lima Core and References until their ports follow.</p>
+          <h2 id="pkg-h">One reading.<br>Four languages.</h2>
+          <p class="intro">Choose the package native to your stack. All four implement Lima { site.data.lima.language.version } and are checked by the same conformance corpus: <code>@limaformat/lima</code> is the reference, and Python, Rust and Go are ported from it.</p>
           <div class="impl-grid">
             {#each site.packages as pkg}
             <a class="impl" href="{ pkg.url }">

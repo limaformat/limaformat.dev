@@ -43,7 +43,7 @@ navigations:
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: v2.0.0
+    ref: c002f6d774a9
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
@@ -100,6 +100,14 @@ packages:
     url: https://www.npmjs.com/package/@limaformat/lima
     linkText: npmjs.com/package/@limaformat/lima
     desc: The reference implementation. Zero runtime dependencies.
+  - lang: Python
+    factsKey: python
+    name: limaformat
+    badge: PyPI
+    install: pip install limaformat
+    url: https://pypi.org/project/limaformat/
+    linkText: pypi.org/project/limaformat
+    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
   - lang: Rust
     factsKey: rust
     name: lima
@@ -107,15 +115,15 @@ packages:
     install: cargo add lima
     url: https://crates.io/crates/lima
     linkText: crates.io/crates/lima
-    desc: Independently implemented. Zero runtime dependencies.
+    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
   - lang: Go
     factsKey: go
     name: lima
     badge: pkg.go.dev
-    install: go get github.com/limaformat/lima/go
-    url: https://pkg.go.dev/github.com/limaformat/lima/go
-    linkText: pkg.go.dev/github.com/limaformat/lima/go
-    desc: Independently implemented. Zero runtime dependencies.
+    install: go get github.com/limaformat/lima/go/v2
+    url: https://pkg.go.dev/github.com/limaformat/lima/go/v2
+    linkText: pkg.go.dev/github.com/limaformat/lima/go/v2
+    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
 
 # Rendered on /editors/; the page's text describes the language server.
 editors:

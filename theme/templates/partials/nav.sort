@@ -34,8 +34,9 @@
         <div class="nav-dd-panel">
           <a href="https://github.com/limaformat/lima/blob/main/js/CHANGELOG.md">Changelog</a>
           <a href="https://www.npmjs.com/package/@limaformat/lima">npm &middot; { site.data.lima.packages.versions.typescript }</a>
+          <a href="https://pypi.org/project/limaformat/">PyPI &middot; { site.data.lima.packages.versions.python }</a>
           <a href="https://crates.io/crates/lima">crates.io &middot; { site.data.lima.packages.versions.rust }</a>
-          <a href="https://pkg.go.dev/github.com/limaformat/lima/go">pkg.go.dev &middot; v{ site.data.lima.packages.versions.go }</a>
+          <a href="https://pkg.go.dev/{ site.data.lima.packages.go_module_path }">pkg.go.dev &middot; v{ site.data.lima.packages.versions.go }</a>
           <a href="https://github.com/limaformat/lima/releases">GitHub releases</a>
         </div>
       </details>
