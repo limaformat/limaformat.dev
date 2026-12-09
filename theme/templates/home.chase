@@ -14,11 +14,12 @@
       <div class="shell hero-inner">
         <div>
           <h1>Frontmatter,<br><em>specified.</em></h1>
-          <p class="lede">Lima reads your YAML front matter the way YAML does &mdash; or tells you why not. References (<code>$&#123;…&#125;</code>, with <code>$$</code> for a literal <code>$</code>), partials (<code>$(…)</code>) and line joins (<code>^^</code>) are Lima&rsquo;s own additions on top.</p>
+          <p class="lede">Lima reads your YAML front matter the way YAML does &mdash; or tells you why not.<sup class="lede-note-ref"><a href="#lede-note">*</a></sup> References (<code>$&#123;…&#125;</code>, with <code>$$</code> for a literal <code>$</code>), partials (<code>$(…)</code>) and line joins (<code>^^</code>) are Lima&rsquo;s own additions on top.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="/docs/guide/">Get started</a>
             <a class="btn-link" href="/packages/">Installation</a>
           </div>
+          <p class="lede-note" id="lede-note">* Except where the specification <a href="/docs/spec/#11-versions-and-the-yaml-boundary">lists a difference</a>.</p>
         </div>
         <figure class="sample">
           <figcaption class="sample-head"><span class="sample-file"><img class="sample-ico" src="/favicon.svg" alt="" width="14" height="14" /> ARTICLE.LIMA</span><span>LIMA { site.data.lima.language.version }</span></figcaption>
@@ -54,7 +55,7 @@
             <article class="reason">
               <span class="reason-no">02</span>
               <h3>One answer in every language</h3>
-              <p>The specification decides every value, warning and error &mdash; even which error wins when a document has several. One conformance corpus checks them in { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases, error codes and lines included. TypeScript passes every case, and Python, Rust and Go every case their language can express.</p>
+              <p>The specification decides every value, warning and error &mdash; even which error wins when a document has several. One conformance corpus checks them in { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases, error codes and lines included. TypeScript runs every call, and Python, Rust and Go every call their API can express.</p>
             </article>
             <article class="reason">
               <span class="reason-no">03</span>
@@ -143,9 +144,9 @@
           <p class="intro">Choose the package native to your stack. All four implement Lima { site.data.lima.language.version } and are checked by the same conformance corpus: <code>@limaformat/lima</code> is the reference, and Python, Rust and Go are ported from it.</p>
           <div class="impl-grid">
             {#each site.packages as pkg}
-            <a class="impl" href="{ pkg.url }">
+            <a class="impl" href="{#if pkg.factsKey === 'go'}https://pkg.go.dev/{ site.data.lima.packages.go_module_path }{:else}{ pkg.url }{/if}">
               <span class="impl-name">{ pkg.lang }</span>
-              <code class="impl-cmd">{ pkg.install }</code>
+              <code class="impl-cmd">{#if pkg.factsKey === 'go'}go get { site.data.lima.packages.go_module_path }{:else}{ pkg.install }{/if}</code>
               <span class="impl-reg">{ pkg.badge } &middot; v{ site.data.lima.packages.versions[pkg.factsKey] } &rarr;</span>
             </a>
             {/each}

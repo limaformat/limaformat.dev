@@ -389,6 +389,14 @@
     font: 400 clamp(1.15rem, 2vw, 1.42rem)/1.45 var(--font-serif-read);
     color: var(--ink);
   }
+  .lede-note-ref { font-size: .6em; line-height: 0; }
+  .lede-note-ref a { color: var(--amber); text-decoration: none; }
+  .lede-note {
+    max-width: 590px;
+    margin: 18px 0 0;
+    color: var(--ink-subtle);
+    font-size: .8rem;
+  }
   .hero-actions {
     display: flex;
     gap: 20px 30px;

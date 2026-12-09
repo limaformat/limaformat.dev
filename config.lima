@@ -43,7 +43,7 @@ navigations:
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: c002f6d774a9
+    ref: 19a478b24f25
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
@@ -90,7 +90,9 @@ sources:
       lima: facts.lima
 
 # Rendered on the homepage (section 05) and on /packages/. factsKey names the
-# package's version in site.data.lima.packages.versions.
+# package in site.data.lima.packages: its version and its runtime dependencies.
+# Go has no install or url here: its module path is the fact
+# packages.go_module_path, which carries the major version.
 packages:
   - lang: TypeScript
     factsKey: typescript
@@ -98,32 +100,26 @@ packages:
     badge: npm
     install: npm i @limaformat/lima
     url: https://www.npmjs.com/package/@limaformat/lima
-    linkText: npmjs.com/package/@limaformat/lima
-    desc: The reference implementation. Zero runtime dependencies.
+    desc: The reference implementation.
   - lang: Python
     factsKey: python
     name: limaformat
     badge: PyPI
     install: pip install limaformat
     url: https://pypi.org/project/limaformat/
-    linkText: pypi.org/project/limaformat
-    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
+    desc: Ported from the reference, checked by the same corpus.
   - lang: Rust
     factsKey: rust
     name: lima
     badge: crates.io
     install: cargo add lima
     url: https://crates.io/crates/lima
-    linkText: crates.io/crates/lima
-    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
+    desc: Ported from the reference, checked by the same corpus.
   - lang: Go
     factsKey: go
     name: lima
     badge: pkg.go.dev
-    install: go get github.com/limaformat/lima/go/v2
-    url: https://pkg.go.dev/github.com/limaformat/lima/go/v2
-    linkText: pkg.go.dev/github.com/limaformat/lima/go/v2
-    desc: Ported from the reference, checked by the same corpus. Zero runtime dependencies.
+    desc: Ported from the reference, checked by the same corpus.
 
 # Rendered on /editors/; the page's text describes the language server.
 editors:

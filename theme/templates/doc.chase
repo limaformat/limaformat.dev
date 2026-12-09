@@ -35,19 +35,20 @@
         {#if urlPath === '/packages/'}
         <div class="packages packages--list">
           {#each site.packages as pkg}
-          <a class="package" href="{ pkg.url }">
+          <a class="package" href="{#if pkg.factsKey === 'go'}https://pkg.go.dev/{ site.data.lima.packages.go_module_path }{:else}{ pkg.url }{/if}">
             <span class="package-lang">{ pkg.lang }</span>
             <span class="package-name">{ pkg.name }</span>
             <span class="package-registry">{ pkg.badge } &middot; v{ site.data.lima.packages.versions[pkg.factsKey] } &rarr;</span>
-            <span class="package-desc">{ pkg.desc }</span>
+            <span class="package-desc">{ pkg.desc } Runtime dependencies: { site.data.lima.packages.runtime_dependencies_by_package[pkg.factsKey] }.</span>
           </a>
           {/each}
         </div>
         <table class="facts">
           <tbody>
             <tr><th scope="row">Specification</th><td>Lima { site.data.lima.language.version }: Core and References in one specification; keys by the letters, marks and numbers of Unicode { site.data.lima.language.unicode_version }</td></tr>
-            <tr><th scope="row">Conformance</th><td>{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases in one corpus: the TypeScript package passes all of them, its ports every case their language can express; see <a href="/conformance/">Conformance</a></td></tr>
-            <tr><th scope="row">Ports</th><td><code>limaformat</code> { site.data.lima.packages.versions.python } for Python { site.data.lima.packages.python_minimum_version } and later, <code>lima</code> { site.data.lima.packages.versions.rust } for Rust and <code>{ site.data.lima.packages.go_module_path }</code> v{ site.data.lima.packages.versions.go } are ported from <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, the reference</td></tr>
+            <tr><th scope="row">Conformance</th><td>{ site.data.lima.typescript_2.corpus.cases | number('en-US') } cases in one corpus: the TypeScript package runs every call, its ports every call their API can express; see <a href="/conformance/">Conformance</a></td></tr>
+            <tr><th scope="row">Ports</th><td><code>limaformat</code> { site.data.lima.packages.versions.python } for Python, <code>lima</code> { site.data.lima.packages.versions.rust } for Rust and <code>{ site.data.lima.packages.go_module_path }</code> v{ site.data.lima.packages.versions.go } are ported from <code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, the reference</td></tr>
+            <tr><th scope="row">Runs on</th><td>Bun or Node.js { site.data.lima.packages.node_minimum_version } and later; Python { site.data.lima.packages.python_minimum_version } and later; Go { site.data.lima.packages.go_minimum_version } and later; Rust stable</td></tr>
           </tbody>
         </table>
         {/if}
@@ -56,7 +57,7 @@
         <table class="facts">
           <tbody>
             <tr><th scope="row">Corpus</th><td>Lima { site.data.lima.language.version }: { site.data.lima.typescript_2.corpus.cases | number('en-US') } cases for Core and References, in one corpus</td></tr>
-            <tr><th scope="row">Passed by</th><td><code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, every case; its ports for Python, Rust and Go, every case their language can express</td></tr>
+            <tr><th scope="row">Passed by</th><td><code>@limaformat/lima</code> { site.data.lima.packages.versions.typescript }, every call; its ports for Python, Rust and Go, every call their API can express. A call one of them cannot express, such as an options object with a getter in TypeScript, is listed with its reason</td></tr>
           </tbody>
         </table>
         {/if}
