@@ -1,6 +1,6 @@
 <footer data-pagefind-ignore>
   <div class="shell foot">
-    <p>Released under the <a href="https://github.com/limaformat/lima/blob/main/LICENSE">ISC License</a>.</p>
+    <p>Released under the <a href="https://github.com/limaformat/lima/blob/main/LICENSE">ISC License</a>; the key tables under the <a href="https://github.com/limaformat/lima/blob/main/LICENSE-UNICODE">Unicode License v3</a>.</p>
     <p>Copyright &copy; { copyrightYear } { site.ownerLinks.name }</p>
     <p><a href="https://hadley.sh" rel="noopener">Built with hadley</a></p>
   </div>
