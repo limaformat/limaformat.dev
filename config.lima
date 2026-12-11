@@ -33,7 +33,7 @@ highlighting:
 # theme/templates. hadley uses this only to order the "More pages" list in
 # llms.txt (falls back to alphabetical URL order without it).
 navigations:
-  main: [home, docs-guide, docs-front-matter, docs-lima-spec, conformance, packages, editors, docs-migrating-from-yaml]
+  main: [home, docs-guide, docs-front-matter, check, docs-lima-spec, conformance, packages, editors, docs-migrating-from-yaml]
 
 # The specification and guides, from docs/ of the Lima repository at a
 # commit (docs: sources.md of hadley); their text is edited there, not here.
@@ -44,6 +44,10 @@ sources:
   docs:
     repository: https://github.com/limaformat/lima
     ref: 40f239083b01
+    # Held at the readers' release 2.1.0 on purpose: main documents
+    # splitFrontMatter, which comes with the next release of all four readers.
+    # Move ref and drop frozen with that release.
+    frozen: true
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
@@ -88,6 +92,16 @@ sources:
         type: page
     data:
       lima: facts.lima
+  # The facts of the command-line checker, from a later commit than the docs: the
+  # readers' docs stay at the release they describe, and lima check is released
+  # on its own (@limaformat/cli). Data only, no pages.
+  cli:
+    repository: https://github.com/limaformat/lima
+    ref: abf4b6c
+    checkout: ~/dev/lima/monorepo
+    path: docs
+    data:
+      cli: facts.lima
 
 # Rendered on the homepage (section 05) and on /packages/. factsKey names the
 # package in site.data.lima.packages: its version and its runtime dependencies.

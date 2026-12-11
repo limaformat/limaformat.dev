@@ -18,6 +18,7 @@
           <div class="hero-actions">
             <a class="btn-primary" href="/docs/guide/">Get started</a>
             <a class="btn-link" href="/packages/">Installation</a>
+            <a class="btn-link" href="/check/">Check your front matter</a>
           </div>
           <p class="lede-note" id="lede-note">* Except where the specification <a href="/docs/spec/#11-versions-and-the-yaml-boundary">lists a difference</a>.</p>
         </div>
@@ -151,7 +152,7 @@
             </a>
             {/each}
           </div>
-          <p class="ledger-note">Editor support: a <a href="https://marketplace.visualstudio.com/items?itemName=limaformat.vscode-lima" target="_blank" rel="noopener noreferrer">VS Code extension</a>, and a <a href="/editors/">language server</a> for any editor that speaks LSP.</p>
+          <p class="ledger-note">Editor support: a <a href="https://marketplace.visualstudio.com/items?itemName=limaformat.vscode-lima" target="_blank" rel="noopener noreferrer">VS Code extension</a>, and a <a href="/editors/">language server</a> for any editor that speaks LSP. To check the front matter of an existing repository without changing it: <a href="/check/"><code>lima check</code></a>, on the command line or in GitHub Actions.</p>
         </div>
       </div>
     </section>

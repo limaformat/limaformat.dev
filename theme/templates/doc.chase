@@ -53,6 +53,17 @@
         </table>
         {/if}
 
+        {#if urlPath === '/check/'}
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Package</th><td><a href="https://www.npmjs.com/package/@limaformat/cli"><code>@limaformat/cli</code> { site.data.cli.packages.versions.cli }</a>, the command <code>lima</code>, for Node.js { site.data.cli.packages.cli_node_minimum_version } and later, and Bun</td></tr>
+            <tr><th scope="row">Run</th><td><code>npx @limaformat/cli check docs</code></td></tr>
+            <tr><th scope="row">GitHub Action</th><td><code>uses: limaformat/lima/actions/check@cli/v{ site.data.cli.packages.versions.cli }</code></td></tr>
+            <tr><th scope="row">Reference</th><td>The <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.cli.packages.versions.cli }/cli/README.md">README</a>, the <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.cli.packages.versions.cli }/cli/CHANGELOG.md">CHANGELOG</a> and the <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.cli.packages.versions.cli }/docs/front-matter-fences.md">front matter fences</a> of this release</td></tr>
+          </tbody>
+        </table>
+        {/if}
+
         {#if urlPath === '/conformance/'}
         <table class="facts">
           <tbody>
