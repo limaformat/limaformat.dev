@@ -43,7 +43,7 @@ navigations:
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: 3a2acb92109a
+    ref: eceecbe81960
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
@@ -84,6 +84,11 @@ sources:
       migrating-from-yaml:
         linktext: Migrating from YAML
         description: What to check, what has no equivalent, and how to verify a migration mechanically instead of by eye.
+        template: doc
+        type: page
+      front-matter-fences:
+        linktext: Front matter fences
+        description: The companion specification of how a caller splits a Markdown file into its front matter and its body.
         template: doc
         type: page
     data:

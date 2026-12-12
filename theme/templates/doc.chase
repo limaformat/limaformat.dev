@@ -60,7 +60,7 @@
             <tr><th scope="row">Run</th><td><code>npx @limaformat/cli check docs</code></td></tr>
             <tr><th scope="row">GitHub Action</th><td><code>uses: limaformat/lima/actions/check@cli/v{ site.data.lima.packages.versions.cli }</code></td></tr>
             <tr><th scope="row">pre-commit</th><td><code>repo: https://github.com/limaformat/lima-pre-commit</code>, <code>rev: v{ site.data.lima.packages.versions.cli }</code>, hook <code>lima-check</code></td></tr>
-            <tr><th scope="row">Reference</th><td>The <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.lima.packages.versions.cli }/cli/README.md">README</a>, the <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.lima.packages.versions.cli }/cli/CHANGELOG.md">CHANGELOG</a> and the <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.lima.packages.versions.cli }/docs/front-matter-fences.md">front matter fences</a> of this release</td></tr>
+            <tr><th scope="row">Reference</th><td>The <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.lima.packages.versions.cli }/cli/README.md">README</a>, the <a href="https://github.com/limaformat/lima/blob/cli/v{ site.data.lima.packages.versions.cli }/cli/CHANGELOG.md">CHANGELOG</a> and the <a href="/docs/front-matter-fences/">front matter fences</a> of this release</td></tr>
           </tbody>
         </table>
         {/if}

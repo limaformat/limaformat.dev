@@ -47,4 +47,4 @@ A file named `SKILL.md` is also checked against the front matter rules of the [A
 
 ## Where the front matter ends
 
-The front matter is the text between two lines of `---` at the start of a file, as Lima's companion specification of the fences says, also after a byte order mark and with Windows line breaks. A file without front matter has no finding, except a `SKILL.md`, which needs it.
+The front matter is the text between two lines of `---` at the start of a file, as Lima's companion specification [Front matter fences](/docs/front-matter-fences/) says, also after a byte order mark and with Windows line breaks. A file without front matter has no finding, except a `SKILL.md`, which needs it.

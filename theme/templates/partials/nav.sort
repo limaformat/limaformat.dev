@@ -31,8 +31,9 @@
 
     <div class="nav-tools">
       <details class="nav-dd nav-dd--version">
-        <summary>v{ site.data.lima.language.version }</summary>
+        <summary>Lima { site.data.lima.language.major }</summary>
         <div class="nav-dd-panel">
+          <a href="/docs/spec/">Specification &middot; { site.data.lima.language.version }</a>
           <a href="https://github.com/limaformat/lima/blob/main/js/CHANGELOG.md">Changelog</a>
           <a href="https://www.npmjs.com/package/@limaformat/lima">npm &middot; { site.data.lima.packages.versions.typescript }</a>
           <a href="https://pypi.org/project/limaformat/">PyPI &middot; { site.data.lima.packages.versions.python }</a>

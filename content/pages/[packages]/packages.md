@@ -15,6 +15,8 @@ Lima 2.0 (2026-12-08) makes Core and References one language, with one version, 
 
 Lima 2.1 (2026-12-09) brings the Python, Rust and Go packages to the same version as the TypeScript one, all four checked by one corpus; Python is published for the first time. Strict mode accepts the same documents with the same values as 2.0. Non-strict mode warns about every recovery, reads wide whitespace, such as a no-break space, as text, as YAML does, and reads three YAML forms that strict mode refuses: a folded block scalar under a key (`>` or `>-`), a date-time such as Jekyll's `2024-01-01 10:00:00 +0100`, and a `key: value` pair in a flow sequence. [Section 12.2](/docs/spec/#12-2-changes-in-2-1) of the specification gives the boundaries.
 
+Lima 2.2 (2026-12-14) is a release of the packages; the language stays at 2.1. A package carries the major version of the language it implements, so a minor version of the packages can add features without changing the language. Each of the four packages splits a Markdown file at its front matter fences the same way, as the companion specification [Front matter fences](/docs/front-matter-fences/) says, checked by its own cases: `splitFrontMatter` in TypeScript, `split_front_matter` in Python and Rust, `SplitFrontMatter` in Go. The TypeScript package adds `inspectCore` for tools that check front matter, and Bun imports `.lima` files with its plugin.
+
 Lima Core 1.0 was frozen; corrections shipped only as additive errata revisions (through 1.0.10), driven by the conformance corpus rather than a single implementation's convenience, and never altering the byte-frozen 1.0.0 baseline. Core 1.1 (2026-10-28) was the first change an erratum could not carry: strict mode rejects a content line that belongs to no structure, and Core 1.1 settles cases Core 1.0 left open, such as a sequence at its key's own column. Core 1.2 lets an unquoted key be written in any script, and gendered (`größe`, `題名`, `autor*in`), and states what each kind of line does where it stands in one table. Core 1.3 reads five forms as YAML front matter writes them — among them, a `#` begins a comment only after whitespace, so `C#` and URL anchors keep it, `key: # note` is a bare key, and a tab separates key and value — and strict mode names what to write for the YAML forms it does not read. Lima References 2.0 was final as of 2026-08-12; References 2.1 reaches the keys Core 1.2 admits.
 
 An earlier References 1.0 was published briefly in mid-2026 and superseded almost immediately by References 2.0, which is not syntax-compatible with it. Its [archived specification](/docs/references-1-spec/) and 101-case regression corpus stay in the repository; it is not a current target.
@@ -27,7 +29,7 @@ Lima's own tooling — the site generator this documentation is built with, and 
 
 ## Installing
 
-The supported runtimes and toolchains are in the table above. Pass a package the text **between** the front matter's `---` lines; your Markdown reader handles the fences and the body. The examples read this text:
+The supported runtimes and toolchains are in the table above. A package reads the text **between** the front matter's `---` lines. Each package's front matter split (`splitFrontMatter` and its ports) finds that text in a Markdown file, or your Markdown reader does. The examples read this text:
 
 ```
 title: Field notes
@@ -49,6 +51,8 @@ const text = 'title: Field notes\nbyline: ${title} by $(author)'
 const page = parse(text, { partials: { author: 'Ada' } })
 // page.byline === 'Field notes by Ada'
 ```
+
+In Bun, `import config from './site.lima'` reads a Lima file as `parse` does, with the package's preload in `bunfig.toml`; the [TypeScript README](https://github.com/limaformat/lima/blob/main/js/README.md#import-lima-files-in-bun) shows the setup.
 
 **Python:**
 
