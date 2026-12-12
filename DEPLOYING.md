@@ -43,33 +43,30 @@ Run from `site/`:
 
 ## Release order (publish before deploy)
 
-The site must never advertise a version the registries do not have.
+The site must never advertise a version the registries do not have. The
+release itself follows the Lima repository's `CONTRIBUTING.md`
+("Releasing"); this list is what the site waits for, and what follows.
 
-1. Land every release-affecting change in the monorepo from a clean tree.
-2. Run all monorepo gates (JS + corpus + Rust + Go).
-3. `cd monorepo && bun scripts/facts.ts` after the version bump: it measures
-   every number (the tarball size by `npm pack`, until it settles) and writes
-   `docs/facts.lima` and the READMEs; CI's `facts.ts --check` keeps them true.
-4. Commit what it changed with the release.
-5. Commit the monorepo, push `main`.
-6. Tag `v<version>`, `rust/v<version>`, `go/v<version>` on that same commit;
-   push the tags.
-7. Publish: `npm publish` (`@limaformat/lima`), `cargo publish` (`lima`);
-   let the Go proxy pick up `go/v<version>`.
-8. Verify externally: npm and crates.io show the version as latest,
-   `pkg.go.dev/...@v<version>` resolves, and an install of each contains the
-   expected public API (and **not** the internal References 1.0 resolver).
-9. Create the GitHub release from the same commit.
-10. Bump hadley to the published Lima (`@limaformat/lima` in hadley's
-    `packages/hadley/package.json`), `bun install`, and run hadley's gate and
-    its build comparison of every site. The `markanto.org` build depends on
-    the same hadley.
-11. Only now: point `sources.docs.ref` at the release commit of the Lima
-    repository — its docs and its `facts.lima` with it — commit this repo, and
-    deploy.
-12. Live smoke test: nav version dropdown, the three registry cards, the
-    changelog + release links, canonical URLs, sitemap, and both themes.
+1. The release commit is on Lima's `main`: the versions, the dated
+   changelogs and the numbers that `bun scripts/facts.ts` measured, with
+   the gate and CI passing on every platform.
+2. Each package's tag is pushed on that commit. Its release workflow
+   builds, attests and waits for approval, then publishes: staged on npm
+   and approved there, uploaded to PyPI, published on crates.io. The Go
+   module proxy serves a Go tag as soon as it is pushed.
+3. Verify from outside: npm shows each released package's version as
+   `latest`, PyPI and crates.io serve theirs,
+   `go list -m github.com/limaformat/lima/go/v2@v<version>` resolves, and
+   each GitHub release holds its archives and `SHA256SUMS`.
+4. Only now: point `sources.docs.ref` at the release commit of the Lima
+   repository — its docs and its `facts.lima` with it. When the release
+   includes `@limaformat/cli`, move the action in
+   `.github/workflows/lima-check.yml` to its tag `cli/v<version>`.
+5. Build with the new `ref` (see "Pre-deploy checklist"), search the built
+   pages for the old version, commit this repo, and deploy.
+6. Live smoke test: nav version dropdown, the registry cards, the
+   changelog + release links, canonical URLs, sitemap, and both themes.
 
-If a registry publish fails between 7 and 8: do not deploy. Do not
-overwrite an immutable artifact that did publish; fix forward with a patch
-release if necessary.
+If a release workflow fails before every registry has its version: do not
+deploy. A version that did publish is never replaced; fix forward with a
+patch release if necessary.

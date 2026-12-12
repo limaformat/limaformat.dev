@@ -43,11 +43,7 @@ navigations:
 sources:
   docs:
     repository: https://github.com/limaformat/lima
-    ref: 40f239083b01
-    # Held at the readers' release 2.1.0 on purpose: main documents
-    # splitFrontMatter, which comes with the next release of all four readers.
-    # Move ref and drop frozen with that release.
-    frozen: true
+    ref: 3a2acb92109a
     checkout: ~/dev/lima/monorepo
     path: docs
     root: pages
@@ -92,16 +88,6 @@ sources:
         type: page
     data:
       lima: facts.lima
-  # The facts of the command-line checker, from a later commit than the docs: the
-  # readers' docs stay at the release they describe, and lima check is released
-  # on its own (@limaformat/cli). Data only, no pages.
-  cli:
-    repository: https://github.com/limaformat/lima
-    ref: abf4b6c
-    checkout: ~/dev/lima/monorepo
-    path: docs
-    data:
-      cli: facts.lima
 
 # Rendered on the homepage (section 05) and on /packages/. factsKey names the
 # package in site.data.lima.packages: its version and its runtime dependencies.
